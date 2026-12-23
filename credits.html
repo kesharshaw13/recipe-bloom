@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Image credits | Recipe Bloom</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="pro.css"></head><body><main class="section"><p><a href="index.html">← Home</a></p><h1>Image credits</h1><ul id="list"></ul></main><script src="recipes.js"></script><script src="photos.js"></script><script>
+[{ id: 'hero0', name: 'Home page hero' }, ...RECIPES].forEach(r => {
+  const li = document.createElement('li'); li.textContent = r.name + ': loading…'; document.querySelector('#list').append(li);
+  Photos.get(r.id).then(p => {
+    if (r.image) { li.textContent = r.name + ': your own image'; return; }
+    if (!p) { li.textContent = r.name + ': no photo'; return; }
+    li.textContent = r.name + ': ';
+    li.append(Object.assign(document.createElement('a'), { href: p.source, textContent: p.author + ' · ' + p.license }));
+  });
+});
+</script></body></html>
